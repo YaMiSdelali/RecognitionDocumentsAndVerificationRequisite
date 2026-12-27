@@ -19,7 +19,6 @@
 - **TrOCR** (Transformer-based OCR) с LoRA-адаптацией (`trocr_base_ru_best_lora.zip`) — уточнённое распознавание сложных полей. Экспортирован в ONNX (`models/trocr_encoder.onnx`).
 - Обучение проводилось на кастомном датасете (`data/`), метрики — CER/WER (см. `crnn_metrics.json`).
 
-![Графики обучения](training_curves.png)
 
 ## Перечень технологий внедрения
 
