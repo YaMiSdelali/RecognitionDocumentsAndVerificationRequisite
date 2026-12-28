@@ -1,0 +1,41 @@
+seed: 42
+
+crnn:
+  img_height: 32
+  cnn_blocks: 7
+  rnn_hidden: 256
+  rnn_layers: 2
+  rnn_bidirectional: true
+  num_classes: 159
+  optimizer: AdamW
+  lr: 0.001
+  weight_decay: 0.00001
+  scheduler: CosineAnnealingLR
+  batch_size: 64
+  epochs: 30
+  early_stopping_patience: 5
+  metric: val_cer
+  val_cer: 0.1459
+
+trocr:
+  base_model: raxtemur/trocr-base-ru
+  method: LoRA
+  lora_r: 16
+  lora_alpha: 32
+  dropout: 0.2
+  optimizer: AdamW
+  lr: 0.00003
+  batch_size: 2
+  gradient_accumulation_steps: 8
+  epochs: 15
+  max_length: 128
+  num_beams: 4
+  metric: cer
+
+data:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  max_text_length: 150
+  dpi: 200
+  split_by: doc_id
