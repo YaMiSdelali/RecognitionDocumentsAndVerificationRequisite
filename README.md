@@ -17,7 +17,6 @@
 
 - **CRNN** (Convolutional + BiLSTM + CTC) — распознавание строк текста на изображениях. Экспортирована в ONNX (`models/crnn.onnx`).
 - **TrOCR** (Transformer-based OCR) с LoRA-адаптацией (`trocr_base_ru_best_lora.zip`) — уточнённое распознавание сложных полей. Экспортирован в ONNX (`models/trocr_encoder.onnx`).
-- Обучение проводилось на кастомном датасете (`data/`), метрики — CER/WER (см. `crnn_metrics.json`).
 
 
 ## Перечень технологий внедрения
@@ -32,13 +31,6 @@
 | Мониторинг (бонус) | Prometheus, Grafana |
 | Хранение артефактов | Docker Hub |
 
-## Метрики Grafana (бонус-задача)
-
-- `http_requests_total` — количество запросов к сервису (по статусам 2xx/4xx/5xx).
-- `request_duration_seconds` — латентность инференса (p50/p95/p99).
-- `model_inference_errors_total` — ошибки распознавания.
-- `container_cpu_usage_seconds_total`, `container_memory_usage_bytes` — утилизация ресурсов.
-- `verification_failures_total` — количество документов, не прошедших верификацию КС.
 
 ## Быстрый старт
 
